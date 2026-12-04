@@ -172,8 +172,8 @@ td .acts{flex-wrap:nowrap}
 .tile b{font-size:22px;display:block;line-height:1.2}
 .tile .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:var(--on-primary);display:grid;place-items:center;flex:none}
 .tile small{color:var(--green);font-weight:700}
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:640px}
 th{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -359,6 +359,9 @@ tr.go:hover td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 /* ---- charts: one hue for magnitude, three validated hues for the one split by status; values always printed, hover adds detail ---- */
 :root{ --viz:var(--primary); --viz-track:color-mix(in srgb,var(--viz) 16%,var(--surface)); --c1:#257de0; --c2:#f47230; --c3:#00b894 }
 :root[data-th="graphite"]{ --viz:#8b9cf9; --c1:#338ced; --c2:#e76624; --c3:#00a888 }
+.duefoot{margin-top:auto;justify-content:center;width:100%} button.line{flex-wrap:nowrap} button.line .who{flex:1;min-width:0} button.line .who>span:last-child{min-width:0;display:block} button.line .who br{display:none}
+button.line .who b,button.line .who .small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} button.line>.chip,button.line>.pill{flex:none}
+.fun{grid-template-columns:repeat(auto-fit,minmax(96px,1fr));grid-auto-rows:1fr} button.line{min-height:66px} .card .grid2{grid-auto-rows:1fr} .card.stack>.btn.sm:last-child{margin-top:auto}
 .viz{gap:14px} .grid2:has(>.viz){align-items:stretch} .vsub{display:flex;justify-content:space-between;gap:8px 12px;align-items:baseline;flex-wrap:wrap}
 .hb{display:flex;flex-direction:column;gap:4px}
 .hbr{display:grid;grid-template-columns:minmax(84px,34%) minmax(0,1fr);gap:12px;align-items:center;border:0;background:none;padding:6px 8px;margin:0 -8px;border-radius:8px;text-align:left;cursor:pointer;width:calc(100% + 16px)}
@@ -483,7 +486,7 @@ const sbar = (n, cur) => '<span class="sbar">' + Array.from({ length: n }, (_, i
 const kv = pairs => '<div class="kv">' + pairs.map(p => "<div><span>" + p[1] + "</span><b>" + p[0] + "</b></div>").join("") + "</div>";
 const head = (title, sub, right, back) => '<div class="card head"><button class="btn" data-back="' + (back || S.page) + '">' + ic("arrow_back") + ' Back</button><div class="grow"><h1>' + title + '</h1><p class="muted">' + sub + '</p></div><div class="acts">' + (right || "") + "</div></div>";
 const fun = (label, items) => '<div class="stack"><span class="lab">' + label + '</span><div class="fun">' + items.map(t => '<button class="ft ' + (t[3] === "r" && !t[0] ? "" : t[3] || "") + '" data-go="' + t[2] + '"><b class="num">' + t[0] + "</b><span>" + t[1] + "</span></button>").join("") + "</div></div>";
-const due = (title, sub, items, more) => '<div class="card stack"><div class="row" style="justify-content:space-between"><h3>' + title + '</h3><span class="small muted">' + sub + "</span></div>" + (items.length ? items.map(i => '<button class="line" data-go="' + i[3] + '"><span class="who">' + av(i[0]) + "<span><b>" + esc(i[0]) + '</b><br><span class="small muted">' + esc(i[1]) + "</span></span></span>" + i[2] + "</button>").join("") : '<p class="muted">Nothing is waiting.</p>') + (more || "") + "</div>";
+const due = (title, sub, items, more) => '<div class="card stack"><div class="row" style="justify-content:space-between"><h3>' + title + '</h3><span class="small muted">' + sub + "</span></div>" + (items.length ? items.slice(0, 3).map(i => '<button class="line" data-go="' + i[3] + '"><span class="who">' + av(i[0]) + "<span><b>" + esc(i[0]) + '</b><br><span class="small muted">' + esc(i[1]) + "</span></span></span>" + i[2] + "</button>").join("") : '<p class="muted">Nothing is waiting.</p>') + (items.length ? '<button class="btn sm duefoot" data-go="' + String(items[0][3]).split("/")[0].split("?")[0] + '">' + (items.length > 3 ? "See all " + items.length : "Open the list") + " " + ic("arrow_forward") + "</button>" : "") + "</div>";
 const tabs = (key, cur, list) => '<div class="roles" role="group">' + list.map(t => '<button class="role" aria-pressed="' + (cur === t[0]) + '" data-set="' + key + "=" + esc(t[0]) + '">' + t[1] + "</button>").join("") + "</div>";
 // charts. tip = "value|what it is"; every value is also printed next to its mark or in the legend
 const vhead = (title, sub) => '<div class="vsub"><h3>' + title + '</h3><span class="small muted">' + sub + "</span></div>";
