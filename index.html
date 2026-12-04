@@ -342,9 +342,9 @@ tr.go:hover td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
 .toast{box-shadow:0 16px 40px -12px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);animation:toast .28s var(--ease) both;padding:11px 18px 11px 14px;display:flex;gap:10px;align-items:center}
 .toast::before{content:"";width:8px;height:8px;border-radius:50%;background:#37d08a;box-shadow:0 0 0 4px rgba(55,208,138,.22);flex:none}
 /* entrances run only when the screen changes, and always end fully visible */
-[data-enter] .mainc>*:not(.topbar){animation:rise .42s var(--ease) both}
-[data-enter] .mainc>*:nth-child(3){animation-delay:.04s}[data-enter] .mainc>*:nth-child(4){animation-delay:.08s}[data-enter] .mainc>*:nth-child(5){animation-delay:.12s}[data-enter] .mainc>*:nth-child(n+6){animation-delay:.16s}
-[data-enter] .bars i{animation:grow .7s var(--ease) both} [data-enter] .signcard{animation:rise .5s var(--ease) both}
+[data-fresh] .mainc>*:not(.topbar){animation:rise .42s var(--ease) both}
+[data-fresh] .mainc>*:nth-child(3){animation-delay:.04s}[data-fresh] .mainc>*:nth-child(4){animation-delay:.08s}[data-fresh] .mainc>*:nth-child(5){animation-delay:.12s}[data-fresh] .mainc>*:nth-child(n+6){animation-delay:.16s}
+[data-fresh] .bars i{animation:grow .7s var(--ease) both} [data-fresh] .signcard{animation:rise .5s var(--ease) both}
 [data-modal] .shade{animation:fade .18s both} [data-modal] .modal{animation:pop .24s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes grow{from{transform:scaleY(0)}to{transform:none}}
@@ -378,7 +378,7 @@ button.line .who b,button.line .who .small{display:block;white-space:nowrap;over
 .seg button:hover,.seg button:focus-visible{filter:brightness(1.08)} .seg .s1{background:var(--c1)} .seg .s2{background:var(--c2)} .seg .s3{background:var(--c3)}
 .leg{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:13px} .leg span{display:inline-flex;gap:7px;align-items:center} .leg i{width:10px;height:10px;border-radius:3px;display:block} .leg b{font-weight:700}
 #tip{position:fixed;z-index:30;pointer-events:none;background:#16181d;color:#fff;border-radius:8px;padding:6px 10px;font-size:12.5px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transform:translate(-50%,-100%);white-space:nowrap;display:none} #tip b{font-size:14px;margin-right:6px}
-[data-enter] .hbt i{animation:growx .7s var(--ease) both} [data-enter] .cols .cl i{animation:grow .7s var(--ease) both} [data-enter] .seg button{animation:fade .6s both}
+[data-fresh] .hbt i{animation:growx .7s var(--ease) both} [data-fresh] .cols .cl i{animation:grow .7s var(--ease) both} [data-fresh] .seg button{animation:fade .6s both}
 @keyframes growx{from{transform:scaleX(0)}to{transform:none}}
 /* KPI row: the four numbers a manager asks for first, each with last month for comparison and a year of history */
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -391,7 +391,7 @@ button.line .who b,button.line .who .small{display:block;white-space:nowrap;over
 .lc{width:100%;height:auto;display:block;overflow:visible} .lc text{font:11px var(--font);fill:var(--muted)} .lc .val{font-weight:700;fill:var(--ink);font-size:12px}
 .lc .hit{fill:transparent} .lc .hit:hover{fill:color-mix(in srgb,var(--muted) 10%,transparent)}
 .leg i.ln{width:14px;height:2px;border-radius:2px}
-[data-enter] .lc polyline{stroke-dasharray:1400;animation:draw 1.1s var(--ease) both} @keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+[data-fresh] .lc polyline{stroke-dasharray:1400;animation:draw 1.1s var(--ease) both} @keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}} @media (max-width:480px){.kpis{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -1456,7 +1456,7 @@ function render(focusId) {
   if (document.documentElement) document.documentElement.dataset.th = S.th;
   const root = document.getElementById("root"), key = [S.in, S.ws, S.role, S.page, S.id].join("|"), mkey = S.form + "|" + S.lform, fresh = key !== render.key, calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches;
   root.innerHTML = S.in ? shell() : signin();
-  if (root.dataset) { if (fresh) root.dataset.enter = "1"; else delete root.dataset.enter; if ((S.form || S.lform) && mkey !== render.mkey) root.dataset.modal = "1"; else delete root.dataset.modal; }
+  if (root.dataset) { if (fresh) root.dataset.fresh = "1"; else delete root.dataset.fresh; if ((S.form || S.lform) && mkey !== render.mkey) root.dataset.modal = "1"; else delete root.dataset.modal; }
   render.key = key; render.mkey = mkey;
   if (fresh && !calm && root.querySelectorAll && typeof requestAnimationFrame === "function") root.querySelectorAll(".tile b.num,.ft b.num").forEach(el => { const to = +el.textContent; if (!/^\d{1,4}$/.test(el.textContent) || to < 2) return; const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && el.isConnected) requestAnimationFrame(step); else el.textContent = to; }; el.textContent = 0; requestAnimationFrame(step); });
   if (focusId) { const el = document.getElementById(focusId); if (el && el.focus) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
