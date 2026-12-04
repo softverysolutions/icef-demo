@@ -275,6 +275,87 @@ button.line:hover{border-color:var(--primary)}
 @media (max-height:820px){.hero{padding:32px 40px}.illo{width:min(100%,440px,calc(34vh * 1.576))}.palbar{top:32px}.formside{padding:116px 24px 24px}.signcard{padding:22px 26px;gap:11px}.signcard h1{font-size:22px;margin:0}.signcard>div:first-child p{display:none}.wsrow{gap:6px}.wsrow .opt{padding:6px 12px}.fld{gap:4px}.fld .inp{min-height:40px}.btn.big{min-height:44px}.palbar .pal button{width:22px;height:22px}}
 @media (max-height:600px){.illo{display:none}}
 @media (max-width:900px){.signin{grid-template-columns:minmax(0,1fr)}.hero{padding:28px 20px;gap:20px}.hero .mid{justify-self:start;align-items:flex-start;text-align:left}.hero .mid .stack{align-items:flex-start}.illo{width:min(100%,340px)}.formside{display:flex;flex-direction:column;align-items:center;padding:24px 16px 40px}.palbar{position:static;transform:none;width:auto;height:auto;margin-bottom:16px}.signcard{padding:22px}}
+/* ---- depth and motion layer: surfaces sit at three levels (canvas, card, raised), everything that can be clicked answers the pointer ---- */
+:root{ --e1:0 1px 2px rgba(17,24,39,.05),0 1px 1px rgba(17,24,39,.03); --e2:0 1px 2px rgba(17,24,39,.05),0 10px 28px -14px rgba(17,24,39,.22); --e3:0 2px 4px rgba(17,24,39,.06),0 18px 40px -16px rgba(17,24,39,.3);
+  --shadow:0 0 0 1px var(--line),var(--e2); --glow:color-mix(in srgb,var(--primary) 9%,transparent); --av-l:90%; --av-t:30%; --ease:cubic-bezier(.2,.7,.2,1) }
+:root[data-th="teal"]{ --shadow:0 0 0 1px rgba(16,39,42,.06),0 1px 2px rgba(16,39,42,.06),0 12px 30px -16px rgba(16,39,42,.28); --glow:color-mix(in srgb,var(--primary) 13%,transparent) }
+:root[data-th="indigo"]{ --shadow:0 0 0 1px var(--line),0 1px 2px rgba(15,23,42,.05),0 12px 30px -16px rgba(29,95,214,.22); --glow:color-mix(in srgb,var(--primary) 10%,transparent) }
+:root[data-th="graphite"]{ --e1:0 1px 2px rgba(0,0,0,.4); --e2:0 12px 30px -14px rgba(0,0,0,.7); --e3:0 20px 44px -16px rgba(0,0,0,.8);
+  --shadow:0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.04),0 14px 34px -18px rgba(0,0,0,.8); --glow:rgba(139,156,249,.14); --av-l:24%; --av-t:82% }
+body{background:radial-gradient(900px 420px at 88% -8%,var(--glow),transparent 70%),radial-gradient(700px 380px at 30% 110%,var(--glow),transparent 70%),var(--bg);background-attachment:fixed}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 45%,transparent) transparent}
+.btn,.nav,.line,.ft,.kc,.opt,.role,.lrow,.card,.tile .ic,.nav .ic,.filters input,.filters select,.sel,.inp,textarea,td{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background-color .16s,border-color .16s,color .16s}
+.btn{box-shadow:var(--e1)} .btn:hover:not([disabled]){transform:translateY(-1px);box-shadow:var(--e2)} .btn:active:not([disabled]){transform:translateY(0) scale(.98);box-shadow:var(--e1)}
+.btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 88%,#fff),var(--primary));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(0,0,0,.12),0 8px 18px -6px color-mix(in srgb,var(--primary) 55%,transparent)}
+.btn.primary:hover:not([disabled]){box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px rgba(0,0,0,.14),0 14px 26px -8px color-mix(in srgb,var(--primary) 65%,transparent);filter:brightness(1.05)}
+.btn.danger:hover:not([disabled]){background:var(--red-bg)}
+.filters input:focus,.filters select:focus,.sel:focus,.inp:focus,textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+.filters input,.filters select,.sel,.inp,textarea{box-shadow:inset 0 1px 2px rgba(17,24,39,.04)}
+/* top bar floats over the page */
+.topbar{position:sticky;top:0;z-index:6;margin:-18px -24px 0;padding:12px 24px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.user .av{position:relative;width:34px;height:34px} .user .av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:#22a565;border:2px solid var(--bg)}
+/* side bar */
+.side{box-shadow:1px 0 0 var(--side-line);background:linear-gradient(180deg,color-mix(in srgb,var(--side) 92%,var(--primary)),var(--side) 38%)}
+.side .brand i{box-shadow:0 6px 14px -4px color-mix(in srgb,var(--primary) 70%,transparent)}
+.nav{position:relative} .nav:hover{background:color-mix(in srgb,var(--side-ink) 8%,transparent)} .nav:hover .ic{transform:scale(1.06)}
+.nav[aria-current="page"]{box-shadow:var(--e2)} .nav[aria-current="page"]:hover{background:var(--side-on)}
+.nav[aria-current="page"]::before{content:"";position:absolute;left:-16px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:var(--cnt)}
+.nav[aria-current="page"] .ic{box-shadow:0 4px 10px -3px color-mix(in srgb,var(--primary) 70%,transparent)}
+.nav .cnt{box-shadow:0 0 0 3px color-mix(in srgb,var(--cnt) 22%,transparent)}
+/* greeting banner */
+.hello{position:relative;overflow:hidden;background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:24px 28px;box-shadow:var(--e3)}
+.hello::before,.hello::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--hero-ink) 16%,transparent),transparent)}
+.hello::before{width:420px;height:420px;right:-120px;top:-220px} .hello::after{width:300px;height:300px;right:160px;bottom:-230px;animation:drift 14s ease-in-out infinite alternate}
+.hello>*{position:relative;z-index:1} .hello h1{font-size:28px;letter-spacing:-.01em}
+.hello .lab,.hello .muted{color:color-mix(in srgb,var(--hero-ink) 80%,transparent)} .hello .muted b{color:var(--hero-ink)}
+.hello .btn.primary{background:#fff;color:#111827;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)} .hello .btn:not(.primary){background:color-mix(in srgb,var(--hero-ink) 10%,transparent);border-color:color-mix(in srgb,var(--hero-ink) 30%,transparent);color:var(--hero-ink)}
+/* cards, tiles, lists */
+.card.head{box-shadow:var(--shadow)}
+.tile{position:relative;overflow:hidden} .tile::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--primary) 12%,transparent),transparent);pointer-events:none}
+.tile:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),var(--e3)} .tile b{font-size:26px;letter-spacing:-.01em}
+.tile .ic{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 16px -6px color-mix(in srgb,var(--primary) 60%,transparent);position:relative;z-index:1} .tile:hover .ic{transform:rotate(-6deg) scale(1.05)}
+.ft{position:relative;overflow:hidden;box-shadow:var(--e1);border-width:1px} .ft::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:color-mix(in srgb,var(--muted) 35%,transparent)}
+.ft.v::before{background:var(--primary)} .ft.r::before{background:var(--red)}
+.ft:hover{transform:translateY(-3px);box-shadow:var(--e3)} .ft b{font-size:26px}
+button.line{box-shadow:var(--e1);background:var(--surface)} button.line:hover{transform:translateY(-1px);box-shadow:var(--e2);background:var(--hover)}
+.lrow.sel{box-shadow:inset 3px 0 0 var(--primary)}
+.kc{box-shadow:var(--e1);border:1px solid color-mix(in srgb,var(--line) 70%,transparent)} .kc:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:var(--e3)}
+.col{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+th{background:color-mix(in srgb,var(--col) 55%,transparent)} th:first-child{border-radius:8px 0 0 0} th:last-child{border-radius:0 8px 0 0}
+tr.go:hover td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+.opt:hover,.role:hover{border-color:var(--primary)} .opt[aria-checked="true"]{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 14%,transparent)}
+/* people get their own colour */
+.av{background:hsl(var(--h,200) 62% var(--av-l));color:hsl(var(--h,200) 58% var(--av-t));box-shadow:inset 0 0 0 1px hsl(var(--h,200) 50% 50% / .18)}
+/* status reads at a glance: a dot, and a pulse where time is running out */
+.chip.g::before,.chip.y::before,.chip.r::before,.chip.b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:6px;vertical-align:1px}
+.chip.r::before{animation:pulse 1.6s ease-out infinite}
+.chip,.pill{border-radius:999px} .chip{padding:3px 9px}
+/* charts and progress */
+.bars i{background:linear-gradient(180deg,color-mix(in srgb,var(--bar) 70%,#fff),var(--bar));border-radius:8px 8px 2px 2px;transform-origin:bottom;box-shadow:0 6px 14px -8px var(--bar)}
+.track li.done::before,.track li.now::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 18%,transparent)} .track li.now::before{animation:ring 1.8s ease-out infinite}
+.sbar i{height:6px} .sw{box-shadow:inset 0 1px 2px rgba(0,0,0,.15)} .sw::after{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.ai{background:linear-gradient(90deg,var(--soft),color-mix(in srgb,var(--soft) 40%,transparent))}
+.card.hot{box-shadow:0 0 0 1.5px var(--red),0 14px 30px -16px var(--red);outline:0}
+.paper{box-shadow:0 14px 30px -18px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.6) inset}
+/* overlays */
+.shade{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);background:rgba(10,14,22,.45)} .modal{box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}
+.toast{box-shadow:0 16px 40px -12px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);animation:toast .28s var(--ease) both;padding:11px 18px 11px 14px;display:flex;gap:10px;align-items:center}
+.toast::before{content:"";width:8px;height:8px;border-radius:50%;background:#37d08a;box-shadow:0 0 0 4px rgba(55,208,138,.22);flex:none}
+/* entrances run only when the screen changes, and always end fully visible */
+[data-enter] .mainc>*:not(.topbar){animation:rise .42s var(--ease) both}
+[data-enter] .mainc>*:nth-child(3){animation-delay:.04s}[data-enter] .mainc>*:nth-child(4){animation-delay:.08s}[data-enter] .mainc>*:nth-child(5){animation-delay:.12s}[data-enter] .mainc>*:nth-child(n+6){animation-delay:.16s}
+[data-enter] .bars i{animation:grow .7s var(--ease) both} [data-enter] .signcard{animation:rise .5s var(--ease) both}
+[data-modal] .shade{animation:fade .18s both} [data-modal] .modal{animation:pop .24s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes toast{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 55%,transparent)}100%{box-shadow:0 0 0 6px transparent}}
+@keyframes ring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 45%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-40px,-18px)}}
+@media (max-width:900px){.topbar{margin:-14px -16px 0;padding:10px 16px}.nav[aria-current="page"]::before{display:none}.hello{padding:20px}.hello h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -296,7 +377,7 @@ const ic = n => '<span class="ms" aria-hidden="true">' + n + "</span>";
 const dur = h => h >= 48 ? Math.floor(h / 24) + "d" : h + "h";
 const tm = h => h < 0 ? chip("Overdue by " + dur(-h), "r") : chip(dur(h) + " left", h <= 8 ? "y" : "g");
 const ini = n => n.split(/[\s-]+/).filter(w => /^[A-Za-zÀ-ž]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-const av = n => '<span class="av">' + esc(ini(n)) + "</span>";
+const av = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.charCodeAt(0)) % 360; return '<span class="av" style="--h:' + [205, 262, 168, 28, 330, 95, 232, 12][h % 8] + '">' + esc(ini(n)) + "</span>"; };
 const by = (arr, id) => arr.find(x => x.id === id);
 const by2 = (arr, n) => arr.find(x => x.n === n);
 const lc1 = s => /^[A-Z](?![A-Z])/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
@@ -370,7 +451,7 @@ const head = (title, sub, right, back) => '<div class="card head"><button class=
 const fun = (label, items) => '<div class="stack"><span class="lab">' + label + '</span><div class="fun">' + items.map(t => '<button class="ft ' + (t[3] === "r" && !t[0] ? "" : t[3] || "") + '" data-go="' + t[2] + '"><b class="num">' + t[0] + "</b><span>" + t[1] + "</span></button>").join("") + "</div></div>";
 const due = (title, sub, items, more) => '<div class="card stack"><div class="row" style="justify-content:space-between"><h3>' + title + '</h3><span class="small muted">' + sub + "</span></div>" + (items.length ? items.map(i => '<button class="line" data-go="' + i[3] + '"><span class="who">' + av(i[0]) + "<span><b>" + esc(i[0]) + '</b><br><span class="small muted">' + esc(i[1]) + "</span></span></span>" + i[2] + "</button>").join("") : '<p class="muted">Nothing is waiting.</p>') + (more || "") + "</div>";
 const tabs = (key, cur, list) => '<div class="roles" role="group">' + list.map(t => '<button class="role" aria-pressed="' + (cur === t[0]) + '" data-set="' + key + "=" + esc(t[0]) + '">' + t[1] + "</button>").join("") + "</div>";
-const hello = (sub, right) => '<div class="head"><div class="grow"><span class="lab">' + T0.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + "</span><h1>" + (new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 18 ? "Good afternoon" : "Good evening") + ", " + WS.user.split(" ")[0] + '</h1><p class="muted">' + sub + '</p></div><div class="acts">' + (right || "") + "</div></div>";
+const hello = (sub, right) => '<div class="head hello"><div class="grow"><span class="lab">' + T0.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + "</span><h1>" + (new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 18 ? "Good afternoon" : "Good evening") + ", " + WS.user.split(" ")[0] + '</h1><p class="muted">' + sub + '</p></div><div class="acts">' + (right || "") + "</div></div>";
 const tryCard = () => '<div class="card stack"><div class="row" style="justify-content:space-between"><h3>' + (R().ro ? "What you can follow in this view" : "Daily work you can try in this panel") + '</h3><span class="small muted">' + (R().ro ? "Read-only: your own records" : "Everything is clickable, nothing is saved") + '</span></div><div class="grid2">' + (R().tasks || WS.tasks).filter(t => sees(t[2].split("/")[0])).map(t => '<button class="line" data-go="' + t[2] + '"><span><b>' + t[0] + '</b><br><span class="small muted">' + t[1] + "</span></span>" + ic("chevron_right") + "</button>").join("") + "</div></div>";
 const PAL = [["teal", "Teal: dark sidebar", "linear-gradient(135deg,#10272a 50%,#12897e 50%)"], ["indigo", "Blue: cool neutral", "linear-gradient(135deg,#ffffff 50%,#1d5fd6 50%)"], ["violet", "Light: white and neutral", "linear-gradient(135deg,#ffffff 50%,#e5e7eb 50%)"], ["graphite", "Midnight: dark", "linear-gradient(135deg,#0b0d12 50%,#8b9cf9 50%)"]];
 const palette = () => '<span class="pal" role="group" aria-label="Colour palette">' + PAL.map(p => '<button data-set="th=' + p[0] + '" aria-pressed="' + (S.th === p[0]) + '" title="' + p[1] + '" aria-label="' + p[1] + '" style="background:' + p[2] + '"></button>').join("") + "</span>";
@@ -1303,13 +1384,17 @@ function shell() {
   const bar = r.ro ? '<div class="warn"><b>' + r.n + (r.org ? " · " + esc(r.org) : "") + ".</b> Read-only: you see only your own records. Actions are visible but disabled.</div>" : r.see ? '<div class="rolebar"><b>' + r.n + ".</b> " + r.d + ". Other sections are hidden for this role" + (cant() && S.page !== "today" ? "; this section is view-only." : ".") + "</div>" : "";
   return '<div class="shell"><aside class="side' + (S.menu ? " open" : "") + '"><span class="brand"><i>S</i><span>' + esc(w.name) + "<small>ADMIN DEMO</small></span></span>" + nav + "</aside>" +
     '<div class="mainc"><div class="topbar"><button class="btn menu" data-menu="1" aria-label="Menu">' + ic("menu") + '</button><span class="crumb">' + ic("home") + " / <b>" + label + "</b>" + (S.id ? " / " + esc(S.id.split("~")[0]) : "") + '</span><span class="proto">Demo · sample data</span>' + palette() +
-    '<button class="btn sm" data-out="1">Switch organisation</button><button class="btn sm" data-reset="1">Reset data</button><span class="user">' + ic("account_circle") + "<span>" + esc(w.user) + "<small>" + r.n + (r.org ? " · " + esc(r.org) : "") + "</small></span></span></div>" +
+    '<button class="btn sm" data-out="1">Switch organisation</button><button class="btn sm" data-reset="1">Reset data</button><span class="user">' + av(w.user) + "<span>" + esc(w.user) + "<small>" + r.n + (r.org ? " · " + esc(r.org) : "") + "</small></span></span></div>" +
     bar + body +
     '<div class="foot"><span>Demo by <b>Softvery Solutions</b></span><span>Sample data only</span></div></div></div>' + formModal();
 }
 function render(focusId) {
   if (document.documentElement) document.documentElement.dataset.th = S.th;
-  document.getElementById("root").innerHTML = S.in ? shell() : signin();
+  const root = document.getElementById("root"), key = [S.in, S.ws, S.role, S.page, S.id].join("|"), mkey = S.form + "|" + S.lform, fresh = key !== render.key, calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion:reduce)").matches;
+  root.innerHTML = S.in ? shell() : signin();
+  if (root.dataset) { if (fresh) root.dataset.enter = "1"; else delete root.dataset.enter; if ((S.form || S.lform) && mkey !== render.mkey) root.dataset.modal = "1"; else delete root.dataset.modal; }
+  render.key = key; render.mkey = mkey;
+  if (fresh && !calm && root.querySelectorAll && typeof requestAnimationFrame === "function") root.querySelectorAll(".tile b.num,.ft b.num").forEach(el => { const to = +el.textContent; if (!/^\d{1,4}$/.test(el.textContent) || to < 2) return; const t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 600); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1 && el.isConnected) requestAnimationFrame(step); else el.textContent = to; }; el.textContent = 0; requestAnimationFrame(step); });
   if (focusId) { const el = document.getElementById(focusId); if (el && el.focus) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} } }
 }
 function goBack(fallback) { const prev = S.hist.pop(); go(prev || fallback, 1); }
